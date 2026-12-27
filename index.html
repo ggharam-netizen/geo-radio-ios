@@ -77,19 +77,19 @@
       <button id="mu" style="background:none;border:0;color:#fff;font-size:18px">🔊</button>
       <input type="range" id="vs" min="0" max="1" step="0.01" value="1">
     </div>
-    <footer id="fm">HLS · بث مباشر مستمر</footer>
+    <footer id="fm">MP3 · 192 kbps · الجودة الأصلية</footer>
   </div>
   <audio id="a" preload="none" playsinline></audio>
   <script>
-    const S=['https://artemis.streamerr.co/hls/geo/live.m3u8','https://artemis.streamerr.co/listen/geo/radio.mp3'];
-    const L=['HLS · بث مباشر مستمر','MP3 · 192 kbps'];
+    const S=['https://artemis.streamerr.co/listen/geo/radio.mp3','https://artemis.streamerr.co/hls/geo/live.m3u8'];
+    const L=['MP3 · 192 kbps · الجودة الأصلية','HLS · بث احتياطي'];
     const a=document.getElementById('a'),st=document.getElementById('st'),sn=document.getElementById('sn'),ti=document.getElementById('ti'),ar=document.getElementById('ar'),img=document.getElementById('img'),ht=document.getElementById('ht'),fm=document.getElementById('fm'),vs=document.getElementById('vs');
     let i=0,la='',auto=false;
     const set=(c,m)=>{document.body.className=c;st.textContent=m;if('mediaSession'in navigator)navigator.mediaSession.playbackState=c==='playing'?'playing':'paused';};
     const load=idx=>{i=idx;fm.textContent=L[idx];a.src=S[idx];a.load();};
     async function go(isA){
       auto=isA;ht.classList.remove('show');set('loading','جاري الاتصال بالبث...');
-      if(!a.src)load(a.canPlayType('application/vnd.apple.mpegurl')?0:1);
+      if(!a.src)load(0);
       try{await a.play();}catch(e){
         if(e&&e.name==='NotAllowedError'){set('','جاهز للتشغيل');ht.textContent='اضغط زر التشغيل لبدء البث المباشر';ht.classList.add('show');}
         else fb();
@@ -100,7 +100,7 @@
     }
     function fail(){set('error','تعذّر الاتصال بالبث');ht.textContent='تحقق من الإنترنت ثم اضغط ↻';ht.classList.add('show');}
     document.getElementById('pl').onclick=()=>{if(!a.paused){a.pause();set('','متوقف مؤقتاً');ht.classList.remove('show');}else go(false);};
-    document.getElementById('re').onclick=()=>{load(a.canPlayType('application/vnd.apple.mpegurl')?0:1);go(false);meta();};
+    document.getElementById('re').onclick=()=>{load(0);go(false);meta();};
     document.getElementById('vl').onclick=()=>{location.href='vlc://'+S[0];};
     vs.oninput=e=>{a.volume=+e.target.value;a.muted=a.volume===0;};
     document.getElementById('mu').onclick=()=>{a.muted=!a.muted;vs.value=a.muted?0:(a.volume||1);};
